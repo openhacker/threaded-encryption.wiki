@@ -23,4 +23,20 @@ It seems an interface to libcrypto is needed.    I don't fully understand the fl
 
 ### FFI
 
+Granularity has to be established.    Does the C function:
 
+    * do all the work (and create its own threads), and parse the directory
+    * only provide function to encrypt/decrypt an input/output file
+         * the traditional unix way is to deal with fds (not file names), the parent opens/closes/creates/deletes files, and passes the fds down
+    * provide FFI interfaces to libcrypto (if this is a good idea, why isn't it done?)
+
+### Launch programs
+
+This may be simpler.
+
+    * provide program to encrypt/decrypt file
+    * A unix way is not to always deal with file names, but fds (this may not be possible in dart)
+    * securely pass the password to the program
+    * should the parent create the random IV or should the C program create it (its slotted in the file so it isn't needed to be know)
+
+    
